@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#6b4aca"><title>Box Buddies — Dots &amp; Boxes</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#play" aria-label="Box Buddies home"><span class="logo-mark"><i></i><i></i><i></i><i></i></span><span><strong>box<span>buddies</span></strong><small>DOTS &amp; BOXES</small></span></a>
+    <nav aria-label="Game sections">
+      <button class="nav active" data-page="play"><span class="nav-ico">🎮</span> Play a game</button>
+      <button class="nav" data-page="arena"><span class="nav-ico">🤖</span> AI arena</button>
+      <button class="nav" data-page="lab"><span class="nav-ico">📊</span> Experiment lab</button>
+      <button class="nav" data-page="rules"><span class="nav-ico">📘</span> How to play</button>
+    </nav>
+    <div class="side-bottom"><div class="little-stars"><span>✦</span><span>✧</span><span>✦</span></div><p>One line at a time!</p><small>AI &amp; Expert Systems<br>CSE 4383 · Learning project</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><button id="mobile-home" class="mobile-home" data-page="play">▦ Box Buddies</button><span class="top-note"><span class="green-dot"></span> Ready to play offline</span><button class="btn small outline" data-page="rules">Game rules <span>↗</span></button></header>
+    <section id="page-play" class="page">
+      <div class="hero"><div><p class="kicker">DOTS &amp; BOXES</p><h1>Connect the dots.<br><em>Collect the squares!</em></h1><p>Make clever moves, capture colorful boxes and challenge a friendly AI.</p></div>
+        <div class="mascot-scene" aria-hidden="true"><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span><div class="floating-box b1"></div><div class="floating-box b2"></div><div class="buddy"><i class="ear l"></i><i class="ear r"></i><div class="face"><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="smile"></i></div><i class="foot l"></i><i class="foot r"></i></div><span class="mascot-label">Let's play!</span></div>
+      </div>
+      <div class="play-layout">
+        <div class="play-column">
+          <div class="panel game-panel">
+            <div class="panel-header"><div><h2>Game board</h2><p id="board-description">3 × 3 boxes</p></div><button id="new-match" class="btn reset">↻ New match</button></div>
+            <div class="score-grid"><div id="score-card-1" class="score-card blue"><div class="avatar">🐱</div><div><small id="player1-name">You</small><strong id="score1">0</strong></div><span class="score-unit">boxes</span></div><span class="vs">VS</span><div id="score-card-2" class="score-card pink"><div class="avatar">🤖</div><div><small id="player2-name">Smart Mix AI</small><strong id="score2">0</strong></div><span class="score-unit">boxes</span></div></div>
+            <div id="status" class="turn-status" role="status" aria-live="polite">Your turn — pick a line!</div>
+            <div class="board-wrap"><div id="board" class="board" aria-label="Dots and Boxes board"></div><div id="celebration" class="celebration" hidden aria-live="polite"></div></div>
+            <div class="game-footer"><div class="legend"><span><i class="legend-dot blue-dot"></i> Player 1</span><span><i class="legend-dot pink-dot"></i> Player 2</span><span><i class="legend-line"></i> Available line</span></div><span id="move-count">0 / 24 lines</span></div>
+            <div id="arena-controls" class="arena-controls" hidden><button id="arena-toggle" class="btn primary">▶ Start AI match</button><button id="arena-step" class="btn outline">Step one move</button><label class="speed-label">Speed <select id="arena-speed"><option value="380">Normal</option><option value="100">Fast</option><option value="850">Slow</option></select></label></div>
+          </div>
+          <div class="panel timeline-panel"><div class="panel-header"><div><h2>Move history</h2><p>See each line and completed box.</p></div><span id="history-total" class="count-pill">0 moves</span></div><div id="history" class="history"><p class="empty">Your moves will appear here.</p></div></div>
+        </div>
+        <div class="control-column">
+          <div class="panel settings"><div class="panel-header"><div><h2>Match settings</h2><p>Choose your challenge.</p></div></div>
+            <label for="mode">Game mode</label><select id="mode"><option value="human">Human vs AI</option><option value="friend">Human vs Human</option><option value="arena">AI vs AI</option></select>
+            <label for="size">Board size</label><select id="size"><option value="2">2 × 2 · 4 boxes</option><option value="3" selected>3 × 3 · 9 boxes</option><option value="4">4 × 4 · 16 boxes</option></select>
+            <div id="first-heuristic-wrap" hidden><label for="heuristic1">Player 1 heuristic</label><select id="heuristic1"></select></div>
+            <div id="second-heuristic-wrap"><label for="heuristic2" id="heuristic-label">AI strategy</label><select id="heuristic2"></select><p class="field-help" id="heuristic-help"></p></div>
+            <div id="depth-wrap"><label for="depth">Search depth</label><select id="depth"><option value="1">1 line · Easy</option><option value="2" selected>2 lines · Medium</option><option value="3">3 lines · Hard</option><option value="4">4 lines · Expert</option></select><p class="field-help">More lines ahead means more search work.</p></div>
+            <label for="first">First turn</label><select id="first"><option value="1">Player 1 starts</option><option value="2">Player 2 starts</option></select>
+            <button id="apply-settings" class="btn primary full">Start new match <span>→</span></button>
+          </div>
+          <div class="panel trace"><div class="panel-header"><div><h2>AI decision</h2><p>How the computer thinks.</p></div></div><div id="trace-content" class="trace-content"><p class="empty">Play a line to see the AI's decision.</p></div></div>
+          <div class="tip-card"><span class="tip-icon">💡</span><div><h3>Little tip</h3><p>Close the fourth side of a box to score a point and take another turn!</p></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="page" id="page-lab" hidden>
+      <div class="page-heading"><p class="kicker">AI EXPERIMENT</p><h1>Experiment lab</h1><p>Compare four evaluation strategies using the same rules, board and search depth.</p></div>
+      <div class="panel experiment-controls"><div><h2>400-match benchmark</h2><p>100 games per heuristic against B0, alternating seats with the same 50 opening seeds.</p><p class="field-help">3 × 3 boxes · depth 2 · two seeded opening lines</p></div><div class="lab-buttons"><button id="run-benchmark" class="btn primary">▶ Run 400 matches</button><button id="cancel-benchmark" class="btn outline" hidden>Stop</button><button id="load-sample" class="btn outline">Load reference results</button></div><div class="progress-track"><div id="progress-bar"></div></div><p id="experiment-status" aria-live="polite"></p></div>
+      <div class="stat-grid" id="lab-stats"></div>
+      <div class="panel"><div class="panel-header"><div><h2>Heuristic comparison</h2><p>Win-loss ratio is wins divided by losses. Draws are recorded separately.</p></div><button id="export-summary" class="btn outline">↓ Summary CSV</button></div><div class="table-scroll"><table><thead><tr><th>Strategy</th><th>Games</th><th>Wins</th><th>Losses</th><th>Draws</th><th>W/L</th><th>Avg. ms</th><th>Avg. nodes</th></tr></thead><tbody id="summary-body"></tbody></table></div><div id="comparison" class="comparison"></div><p id="lab-finding" class="finding"></p></div>
+      <div class="panel"><div class="panel-header"><div><h2>Match records</h2><p>Real simulated results, not invented scores.</p></div><button id="export-ai" class="btn outline">↓ AI results CSV</button></div><div class="table-scroll"><table><thead><tr><th>Heuristic</th><th>Seed</th><th>Seat</th><th>Result</th><th>Score</th><th>Moves</th></tr></thead><tbody id="record-body"></tbody></table></div><div id="record-pagination" class="pagination"><button id="prev-record" class="btn outline small">Previous</button><span id="record-page"></span><button id="next-record" class="btn outline small">Next</button></div></div>
+      <div class="panel"><div class="panel-header"><div><h2>Human vs AI results</h2><p>Only your completed matches are recorded on this browser.</p></div><button id="export-human" class="btn outline">↓ Human CSV</button></div><div class="table-scroll"><table><thead><tr><th>Date</th><th>Heuristic</th><th>Board</th><th>Depth</th><th>Outcome</th><th>Score</th></tr></thead><tbody id="human-body"></tbody></table></div><button id="clear-human" class="btn text-btn">Clear saved human results</button></div>
+    </section>
+    <section class="page" id="page-rules" hidden>
+      <div class="page-heading"><p class="kicker">HOW TO PLAY</p><h1>Small lines, big ideas.</h1><p>Learn the rules and see what the AI is doing.</p></div>
+      <div class="rules-grid">
+        <article class="panel rule-card"><div class="rule-illustration r1"><span>●</span><i></i><span>●</span></div><h2>1. Draw one line</h2><p>Choose an empty horizontal or vertical line between two neighboring dots. You cannot draw a line twice.</p></article>
+        <article class="panel rule-card"><div class="rule-illustration r2"><span>★</span></div><h2>2. Capture a box</h2><p>Complete a square's fourth side to claim it. A single line can close two squares.</p></article>
+        <article class="panel rule-card"><div class="rule-illustration r3">↻</div><h2>3. Take another turn</h2><p>If you capture at least one box, you play again. If you do not capture a box, the other player takes a turn.</p></article>
+        <article class="panel rule-card"><div class="rule-illustration r4">🏆</div><h2>4. Win the game</h2><p>When all lines have been filled, the player with more boxes wins. Equal scores mean a draw.</p></article>
+      </div>
+      <div class="panel"><h2>How the AI chooses</h2><p>Minimax looks ahead at possible lines and responses. It maximizes the AI score and minimizes the opponent's score. A capture keeps the same player in the search tree, so turns do not always alternate.</p><p>Alpha-beta pruning skips branches that cannot change the best decision. At the depth limit, a heuristic estimates board quality.</p><div id="heuristic-cards" class="heuristic-grid"></div><button class="btn primary" data-page="play">Play now →</button></div>
+    </section>
+    <footer>Box Buddies · Dots &amp; Boxes · CSE 4383</footer>
+  </main>
+</div>
+<script src="engine.js"></script><script src="sample-results.js"></script><script src="app.js"></script>
+</body></html>
